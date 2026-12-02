@@ -70366,10 +70366,10 @@ metadata:
   name: blackbox-exporter
   namespace: prometheus-operator
   labels:
-    helm.sh/chart: prometheus-blackbox-exporter-11.13.0
+    helm.sh/chart: prometheus-blackbox-exporter-11.26.2
     app.kubernetes.io/name: prometheus-blackbox-exporter
     app.kubernetes.io/instance: prometheus-operator
-    app.kubernetes.io/version: "v0.28.0"
+    app.kubernetes.io/version: "v0.29.1"
     app.kubernetes.io/managed-by: Helm
     release: prometheus-operator
 ---
@@ -71076,10 +71076,10 @@ metadata:
   name: blackbox-exporter
   namespace: prometheus-operator
   labels:
-    helm.sh/chart: prometheus-blackbox-exporter-11.13.0
+    helm.sh/chart: prometheus-blackbox-exporter-11.26.2
     app.kubernetes.io/name: prometheus-blackbox-exporter
     app.kubernetes.io/instance: prometheus-operator
-    app.kubernetes.io/version: "v0.28.0"
+    app.kubernetes.io/version: "v0.29.1"
     app.kubernetes.io/managed-by: Helm
     release: prometheus-operator
 data:
@@ -71827,10 +71827,10 @@ metadata:
   name: blackbox-exporter
   namespace: prometheus-operator
   labels:
-    helm.sh/chart: prometheus-blackbox-exporter-11.13.0
+    helm.sh/chart: prometheus-blackbox-exporter-11.26.2
     app.kubernetes.io/name: prometheus-blackbox-exporter
     app.kubernetes.io/instance: prometheus-operator
-    app.kubernetes.io/version: "v0.28.0"
+    app.kubernetes.io/version: "v0.29.1"
     app.kubernetes.io/managed-by: Helm
     release: prometheus-operator
 spec:
@@ -72185,10 +72185,10 @@ metadata:
   name: blackbox-exporter
   namespace: prometheus-operator
   labels:
-    helm.sh/chart: prometheus-blackbox-exporter-11.13.0
+    helm.sh/chart: prometheus-blackbox-exporter-11.26.2
     app.kubernetes.io/name: prometheus-blackbox-exporter
     app.kubernetes.io/instance: prometheus-operator
-    app.kubernetes.io/version: "v0.28.0"
+    app.kubernetes.io/version: "v0.29.1"
     app.kubernetes.io/managed-by: Helm
     release: prometheus-operator
 spec:
@@ -72206,11 +72206,10 @@ spec:
   template:
     metadata:
       labels:
-        helm.sh/chart: prometheus-blackbox-exporter-11.13.0
-        app.kubernetes.io/name: prometheus-blackbox-exporter
         app.kubernetes.io/instance: prometheus-operator
-        app.kubernetes.io/version: "v0.28.0"
         app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: prometheus-blackbox-exporter
+        app.kubernetes.io/version: v0.29.1
         release: prometheus-operator
       annotations:
         checksum/config: f665dff511980823bfc94a8a8372ab3ec2d6e97a8d8992419fda36f2d149c328
@@ -72218,11 +72217,12 @@ spec:
       automountServiceAccountToken: false
       serviceAccountName: blackbox-exporter
       restartPolicy: Always
+      terminationGracePeriodSeconds: 30
       securityContext:
         fsGroup: 1000
       containers:
         - name: blackbox-exporter
-          image: quay.io/prometheus/blackbox-exporter:v0.28.0
+          image: quay.io/prometheus/blackbox-exporter:v0.29.1
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
@@ -76312,10 +76312,10 @@ kind: PrometheusRule
 metadata:
   name: blackbox-exporter
   labels:
-    helm.sh/chart: prometheus-blackbox-exporter-11.13.0
+    helm.sh/chart: prometheus-blackbox-exporter-11.26.2
     app.kubernetes.io/name: prometheus-blackbox-exporter
     app.kubernetes.io/instance: prometheus-operator
-    app.kubernetes.io/version: "v0.28.0"
+    app.kubernetes.io/version: "v0.29.1"
     app.kubernetes.io/managed-by: Helm
     release: prometheus-operator
   namespace: prometheus-operator
