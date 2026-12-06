@@ -42,7 +42,7 @@ spec:
             - pod-template-hash
       containers:
       - name: miniflux
-        image: docker.io/miniflux/miniflux:2.3.4@sha256:72e49f513a63104506aab98ba8cfc3a409d4fde23550a583dec07ec941f1e94e
+        image: docker.io/miniflux/miniflux:2.3.6@sha256:80e9be0525e4aa9f73af94eeead7aa95bbbde719539ca0622ff9c344c6c7e4bf
         env:
         - name: TZ
           value: America/Vancouver
