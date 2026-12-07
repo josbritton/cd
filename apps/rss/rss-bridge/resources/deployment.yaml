@@ -55,7 +55,7 @@ spec:
             - pod-template-hash
       containers:
       - name: rss-bridge
-        image: docker.io/rssbridge/rss-bridge:latest@sha256:f2764f408d05c3612f608d907aee1938a01f0d1bf243fee39d85c3365761c510
+        image: docker.io/rssbridge/rss-bridge:latest@sha256:36ccdcff16ca43cf1eb61e8fa277b820c03468070ee5a7c2c5010646a32124dd
         securityContext:
           allowPrivilegeEscalation: false
           privileged: false
