@@ -48,7 +48,7 @@ spec:
         name: tmp
       containers:
       - name: tautulli
-        image: ghcr.io/tautulli/tautulli:v2.18.1@sha256:7feb72192d5f477f2e4e28ed6b871b57478aff693c279462577cb4dad16556de
+        image: ghcr.io/tautulli/tautulli:v2.19.2@sha256:ace097d989148687f565cf752fb587fba98e2fdda45448667e8ab3f95322b811
         args:
         - --config
         - /config/config.ini
