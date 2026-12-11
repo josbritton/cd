@@ -28,6 +28,7 @@
   "commitMessageSuffix": "",
   "minimumReleaseAge": "7 days",
   "minimumReleaseAgeBehaviour": "timestamp-optional",  // do not block updates
+  "fetchChangeLogs": "off",
   "packageRules": [
     // run post-upgrade build task for helm templates
     {
