@@ -43,7 +43,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: maloja
-        image: docker.io/krateng/maloja:3.2.11@sha256:806df62b16d36e207ee66b037ebbad6d4910254e6735ac0224208e2c7ae18873
+        image: docker.io/krateng/maloja:3.2.12@sha256:ee3898b0b4e820a3153a27e08fa8e4a6d697b6d1b54b28339c57912942e59a40
         # skips the s6-overlay entrypoint, which must start as root
         command: [/venv/bin/python, -m, maloja, run]
         securityContext:
