@@ -6,10 +6,10 @@ metadata:
   name: rustfs
   namespace: rustfs
   labels:
-    helm.sh/chart: rustfs-0.8.0
+    helm.sh/chart: rustfs-1.1.0
     app.kubernetes.io/name: rustfs
     app.kubernetes.io/instance: rustfs
-    app.kubernetes.io/version: "1.0.0-beta.8"
+    app.kubernetes.io/version: "1.1.0"
     app.kubernetes.io/managed-by: Helm
 automountServiceAccountToken: true
 ---
@@ -53,10 +53,10 @@ metadata:
   name: rustfs-svc
   namespace: rustfs
   labels:
-    helm.sh/chart: rustfs-0.8.0
+    helm.sh/chart: rustfs-1.1.0
     app.kubernetes.io/name: rustfs
     app.kubernetes.io/instance: rustfs
-    app.kubernetes.io/version: "1.0.0-beta.8"
+    app.kubernetes.io/version: "1.1.0"
     app.kubernetes.io/managed-by: Helm
 spec:
   type: ClusterIP
@@ -78,10 +78,10 @@ metadata:
   name: rustfs
   namespace: rustfs
   labels:
-    helm.sh/chart: rustfs-0.8.0
+    helm.sh/chart: rustfs-1.1.0
     app.kubernetes.io/name: rustfs
     app.kubernetes.io/instance: rustfs
-    app.kubernetes.io/version: "1.0.0-beta.8"
+    app.kubernetes.io/version: "1.1.0"
     app.kubernetes.io/managed-by: Helm
 spec:
   replicas: 1
@@ -99,7 +99,10 @@ spec:
       labels:
         app.kubernetes.io/name: rustfs
         app.kubernetes.io/instance: rustfs
+      annotations:
+        checksum/secret: 04fd5f07d92da242d4a4c4308ab8714217fddeea0c56ec086809a1a6a961f5b1
     spec:
+      serviceAccountName: rustfs
       imagePullSecrets: []
       affinity:
       priorityClassName:
@@ -123,12 +126,13 @@ spec:
             - -c
             - |
               mkdir -p /data
+          resources: {}
           volumeMounts:
             - name: data
               mountPath: /data
       containers:
         - name: rustfs
-          image: "rustfs/rustfs:1.0.0-beta.8"
+          image: "rustfs/rustfs:1.1.0"
           command: ["/usr/bin/rustfs"]
           imagePullPolicy: IfNotPresent
           securityContext:
@@ -170,12 +174,20 @@ spec:
             successThreshold: 1
             failureThreshold: 3
           volumeMounts:
+            - name: rustfs-tmp
+              mountPath: /tmp
             - name: data
               mountPath: /data
       volumes:
+        - name: rustfs-tmp
+          emptyDir: {}
         - name: data
           persistentVolumeClaim:
             claimName: rustfs-data
+---
+
+---
+
 ---
 # Source: rustfs/charts/rustfs/templates/tests/test-connection.yaml
 apiVersion: v1
@@ -184,10 +196,10 @@ metadata:
   name: "rustfs-test-connection"
   namespace: rustfs
   labels:
-    helm.sh/chart: rustfs-0.8.0
+    helm.sh/chart: rustfs-1.1.0
     app.kubernetes.io/name: rustfs
     app.kubernetes.io/instance: rustfs
-    app.kubernetes.io/version: "1.0.0-beta.8"
+    app.kubernetes.io/version: "1.1.0"
     app.kubernetes.io/managed-by: Helm
   annotations:
     "helm.sh/hook": test
