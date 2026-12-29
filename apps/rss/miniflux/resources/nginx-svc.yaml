@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/refs/heads/master/master/service-v1.json
+apiVersion: v1
+kind: Service
+metadata:
+  name: entries-redirect
+  namespace: rss
+  labels:
+    app.kubernetes.io/name: nginx
+    app.kubernetes.io/component: httpproxy
+    app.kubernetes.io/part-of: rss
+spec:
+  selector:
+    app.kubernetes.io/name: nginx
+    app.kubernetes.io/component: httpproxy
+    app.kubernetes.io/part-of: rss
+  ports:
+  - port: 80
+    targetPort: 8080

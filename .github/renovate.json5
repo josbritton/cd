@@ -338,7 +338,17 @@
       ],
       "groupName": "reloader",
       "minimumReleaseAge": null
-    }
+    },
+    // nginx: stable releases only (even minor versions)
+    {
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "docker.io/library/nginx"
+      ],
+      "allowedVersions": "/^\\d+\\.\\d*[02468]\\.\\d+/"
+    },
   ],
   "customManagers": [
     {

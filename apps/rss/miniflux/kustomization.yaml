@@ -7,3 +7,6 @@ resources:
 - ./resources/deployment.yaml
 - ./resources/httpproxy.yaml
 - ./resources/service.yaml
+- ./resources/entries-redirect.conf.yaml
+- ./resources/nginx-svc.yaml
+- ./resources/nginx.yaml

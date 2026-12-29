@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/refs/heads/master/master/configmap-v1.json
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: entries-redirect
+  namespace: rss
+  labels:
+    app.kubernetes.io/name: nginx
+    app.kubernetes.io/component: httpproxy
+    app.kubernetes.io/part-of: rss
+data:
+  default.conf: |
+    server {
+      listen 8080;
+      absolute_redirect off;
+      location ~ ^/(category|feed)/([0-9]+)/entries/?$ {
+        return 302 /$1/$2/entries/all$is_args$args;
+      }
+      location / { return 404; }
+    }

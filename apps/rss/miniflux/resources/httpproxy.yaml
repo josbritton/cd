@@ -16,10 +16,15 @@ spec:
     tls:
       secretName: cert-manager/rss-swifthomelab-net
   routes:
-  - services:
-    - name: miniflux
+  - conditions:
+    - regex: /(category|feed)/[0-9]+/entries/?
+    services:
+    - name: entries-redirect
       port: 80
-    conditions:
+  - conditions:
     - prefix: /
     timeoutPolicy:
       response: 60s  # if NULL, uses 15s (envoy default)
+    services:
+    - name: miniflux
+      port: 80
