@@ -24,7 +24,14 @@ spec:
         - containerPort: 8080
         volumeMounts:
         - name: conf
-          mountPath: /etc/nginx/conf.d
+          mountPath: /etc/nginx/nginx.conf
+          subPath: nginx.conf
+        resources:
+          requests:
+            cpu: 10m
+            memory: 32Mi
+          limits:
+            memory: 32Mi
       volumes:
       - name: conf
         configMap:

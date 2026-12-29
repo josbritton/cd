@@ -9,12 +9,21 @@ metadata:
     app.kubernetes.io/component: httpproxy
     app.kubernetes.io/part-of: rss
 data:
-  default.conf: |
-    server {
-      listen 8080;
-      absolute_redirect off;
-      location ~ ^/(category|feed)/([0-9]+)/entries/?$ {
-        return 302 /$1/$2/entries/all$is_args$args;
+  nginx.conf: |
+    user nginx;
+    worker_processes 1;
+    error_log /dev/stderr warn;
+    events {
+      worker_connections 1024;
+    }
+    http {
+      access_log /dev/stdout;
+      server {
+        listen 8080;
+        absolute_redirect off;
+        location ~ ^/(category|feed)/([0-9]+)/entries/?$ {
+          return 302 /$1/$2/entries/all$is_args$args;
+        }
+        location / { return 404; }
       }
-      location / { return 404; }
     }
